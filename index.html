@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Weather → Recipes • Luxe</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="shell">
+    <div class
+    
+    ="title">
+      <span class="sparkle" aria-hidden="true">✦</span>
+      <h1><span class="grad">Weather → Recipes</span></h1>
+      <p class="subtitle">OpenWeatherMap + TheMealDB • no frameworks</p>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" class="btn ghost" aria-label="Toggle theme">◐ Theme</button>
+    </div>
+  </header>
+
+  <main class="shell grid">
+    <!-- Weather Card -->
+    <section class="card weather">
+      <div class="card-head">
+        <div class="icon-wrap" id="wxIcon" aria-hidden="true"></div>
+        <div>
+          <h2>Current Weather</h2>
+          <p class="muted">Troy, NY • °F (imperial)</p>
+        </div>
+      </div>
+
+      <div id="weatherContent" class="wx-grid">
+        <!-- skeletons -->
+        <div class="skeleton title"></div>
+        <div class="skeleton row"></div>
+        <div class="skeleton row"></div>
+        <div class="skeleton row"></div>
+      </div>
+
+      <div class="toolbar">
+        <button id="loadWeatherBtn" class="btn primary">Load Weather</button>
+        <div class="pretend">
+          <label for="pretendWeather" class="muted">Pretend:</label>
+          <select id="pretendWeather" class="select">
+            <option value="">(real)</option>
+            <option>Rain</option>
+            <option>Drizzle</option>
+            <option>Thunderstorm</option>
+            <option>Snow</option>
+            <option>Clouds</option>
+            <option>Clear</option>
+          </select>
+          <button id="applyPretendBtn" class="btn">Apply</button>
+        </div>
+      </div>
+      <p id="weatherStatus" class="status"></p>
+    </section>
+
+    <!-- Recipes Card -->
+    <section class="card recipes">
+      <div class="card-head">
+        <div class="icon-wrap" aria-hidden="true">🍲</div>
+        <div>
+          <h2>Cozy Recipes</h2>
+          <p class="muted" id="ideasSeed">Waiting for weather…</p>
+        </div>
+      </div>
+
+      <div id="ideasOut" class="recipes-grid">
+        <!-- skeletons -->
+        <div class="recipe sk"></div>
+        <div class="recipe sk"></div>
+        <div class="recipe sk"></div>
+        <div class="recipe sk"></div>
+        <div class="recipe sk"></div>
+        <div class="recipe sk"></div>
+      </div>
+
+      <div class="toolbar">
+        <button id="loadIdeasBtn" class="btn">Get Ideas</button>
+        <button id="refreshBtn" class="btn ghost">Shuffle</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell foot">
+    <p class="muted">Data: OpenWeatherMap · TheMealDB. Built with vanilla HTML/CSS/JS.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
